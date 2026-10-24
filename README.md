@@ -1,60 +1,72 @@
 # Challenger to ATP
 
-## Overview
+What changes in a player's tennis as he moves from regular Challenger appearances
+to regular ATP main draws? This project studies successful transitions one player
+at a time, using schedules, serve and return statistics, reported changes and,
+where available, point records and film.
 
-What changes in a player's tennis as he moves from regularly playing Challengers to regularly playing ATP main draws?
+The first case is Benjamin Bonzi on hard courts: the 2021 source season provides
+the baseline, 2022 the transition season, and 2023 the check that ATP participation
+continued. The study describes what changed within that case. It has not
+established why the transition happened or a way to predict who will make it next.
 
-This exploratory study examines successful transitions case by case, drawing on verified schedules, available serve/return statistics, important-point records and film. It investigates execution and tactical choices as separate questions. The work has not established a causal mechanism, readiness score or forecasting model.
+## Start here
 
-### Current status
+Read the case summary below for the current evidence. The
+[website README](website/README.md) describes the accompanying article and how to
+preview it when the full local website files are available.
 
-- **C1–C3:** accepted.
-- **C4:** accepted for completed feasibility only at 7ce0cc6 after formal Review PASS. Empirical C4 remains BLOCKED_SOURCE_RECONCILIATION; film remains BLOCKED_ACCESS.
-- **C5:** Brain ACCEPTED the constrained case report at 2ef06c1 after independent Review PASS, snapshot d6e8e32… (249 files / 223,100,647 bytes; 11 snapshots). Report acceptance does not admit empirical C4.
+**This GitHub snapshot contains documentation only.** The analysis scripts,
+research reports, datasets and article files have not been uploaded. A fresh clone
+cannot reproduce the study or run the article preview.
 
-The pilot covers Bonzi 126127 on Hard, with baseline/destination source-seasons 2021/2022 and persistence in 2023. C3 reports five descriptive pooled contrasts on 48/21 valid matches, with UNCERTAINTY_NOT_ESTABLISHED. The C4 admission check found unresolved count conflicts in two C3 constituent matches. Those conflicts qualify source accuracy; the annual-record rates remain unchanged. The study performed no C4 point/pressure contrasts or film coding.
+## What's included
 
-## Project details
+- This overview of the research question, first case and limitations.
+- [Website preview notes](website/README.md).
+- The project's [MIT license](LICENSE) for original code.
 
-### Local website draft
+The local research workspace uses R, tidyverse and ggplot2. It keeps source files
+and match/point-level outputs outside Git. That workspace is separate from the
+original tennis analytics project, whose source files and historical releases
+remain unchanged.
 
-A standalone NSL-style Bonzi article is available for local manual review at http://127.0.0.1:8318/ while its preview server runs. See the [website preview instructions](website/README.md). The server serves website/ only; the scientific report, code and source data remain separate and unchanged.
+## Getting started
 
-Website browser/content Review remains pending. No portfolio integration or publication is authorized. The local-only explanation of seven selected discrepancy fields has a narrow audit-summary exception; that exception permits neither raw export nor public release.
+There is no installation step for the documentation in this snapshot. To keep a
+local copy:
 
-### Start here
+```sh
+git clone https://github.com/nanu731/challenger-to-atp.git
+cd challenger-to-atp
+```
 
-- [Bonzi pilot report](docs/bonzi-pilot-report.md): concise case, five-rate comparison, reported changes and unresolved evidence; C5 accepted as a constrained report.
-- [C5 formal review](docs/c5-review.md): independent PASS with zero findings; constrained report accepted by Brain.
-- [C4 formal review](docs/c4-review.md): PASS for failed-admission feasibility only, accepted by Brain.
-- [Project context](PROJECT_CONTEXT.md): purpose, decisions and scope.
-- [Five checkpoints](docs/checkpoints.md): execution sequence, acceptance gates and current state.
-- [Project plan](docs/project-plan.md): detailed research scope and deliverables.
-- [Current status](docs/status.md): completed work and next executable step.
-- [C4 admission result](docs/c4-admission-results.md): reproduced source conflicts, unavailable comparisons and C3 accuracy caveat.
-- [C4 annotation/terminal rules](docs/point-log-adapter-rules.md): supported forms and mandatory admission before contrasts.
-- [C3 review](docs/c3-review.md): independent PASS accepted by Brain.
-- [C3 overall results](docs/c3-overall-pilot-results.md): exact counts/rates, exclusions, opponent/event context and limits.
-- [Point-pilot method](docs/point-pilot-spec.md): adopted before C4 calculations; C3 is accepted; adapter contrasts wait for admission.
-- [Bonzi Research packet](docs/bonzi-research-packet.md): dated testimony, contradictions and unadmitted point/film feasibility.
-- [C2 review](docs/c2-review.md): independent PASS accepted by Brain.
-- [C2 pilot freeze](docs/c2-pilot-freeze.md): schedule selection, surface counts and review boundary.
-- [Frozen overall method](docs/overall-pilot-spec.md): adopted before metrics; C3 is accepted after independent Review.
-- [C1 storage contract](docs/c1-storage-contract.md): private retention, explicit refresh/check and review boundary.
-- [Data inventory](docs/data-inventory.md): evidence already held and remaining gaps.
-- [Schedule coverage](docs/schedule-coverage.md): newly verified 2021–2025 source continuity.
-- [Case research](docs/case-research.md): cited candidate cases and evidence limits.
-- [Darderi follow-up](docs/darderi-feasibility.md): chart completion, date and actual film-access checks.
-- [Film protocol](docs/film-protocol.md): how observations will be recorded.
+The repository is private, so cloning requires access. Data acquisition and
+analysis setup instructions depend on files that are not part of this snapshot.
+The website notes distinguish those missing files from the materials available here.
 
-## Usage
+## Methods and limitations
 
-### Working setup
+The Bonzi case contains five descriptive serve/return comparisons, pooled over
+48 valid baseline matches and 21 valid destination matches. Uncertainty intervals
+have not been established.
 
-Open `challenger-to-atp.Rproj` in RStudio. The project uses R. The initial inventory needs no package installation; later analysis should use the user's existing tidyverse and ggplot2 tools where possible.
+Two matches in those samples have unresolved count conflicts between the annual
+records and the charted sources. The reported annual-record rates remain unchanged,
+but their source accuracy is qualified by that conflict. The study has not
+completed the point-level or pressure-point comparisons, and it has not coded a
+before-and-after film comparison because the required film access is unavailable.
 
-The original tennis repository is read as a separate source workspace. Its raw originals and historical releases remain unchanged and retain their licenses. C1 keeps verified private raw copies in the Obsidian archive; canonical code stays here. The inventory script accepts its location explicitly; see the inventory report for reproduction details. Local raw data and match/point-level outputs stay outside Git.
+Execution and tactical choices are separate questions. A successful transition,
+a change in a recorded rate and a player's explanation of that change provide
+different kinds of evidence. This case does not establish a causal mechanism,
+a readiness score or a forecasting model. The local article remains a draft;
+there is no published portfolio integration for this case.
 
-## License
+## Data and license
 
-Code is licensed under [MIT](LICENSE). Third-party tennis data, film, article text and their derivatives retain their own rights: see [DATA_LICENSE.md](DATA_LICENSE.md). Private repository storage does not create redistribution rights.
+The [MIT license](LICENSE) covers original project code. Tennis data, film,
+article text and derived material retain their source-specific rights. Keeping
+the repository private does not grant permission to redistribute them.
+
+Raw sources and match/point-level outputs are not distributed in this snapshot.

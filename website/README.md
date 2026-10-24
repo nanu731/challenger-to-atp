@@ -1,58 +1,67 @@
-# Bonzi local website draft
+# Bonzi case-study article
 
-## Overview
+A static article about Benjamin Bonzi's move from Challenger tennis to ATP main
+draws. It presents the case's serve/return comparisons, reported changes and
+unresolved evidence in a readable form. It uses HTML, CSS and self-hosted fonts,
+with no JavaScript, package installation or build step.
 
-This static Read-mode article presents scientific content from the accepted Bonzi
-report and C2/C3/C4 aggregate evidence. It uses no dependency, build step or
-JavaScript and makes no portfolio edits. The local website presentation awaits
-independent browser/content Review; the accepted research status remains unchanged.
+## Start here
 
-## Project details
+Read the [project overview](../README.md) for the research question and current
+limits. The article is a local draft, not a published portfolio page.
 
-### Assets and evidence
+**Only this README is included in the website directory on GitHub.** The article,
+styles and fonts remain in the local research workspace. The preview command below
+requires those files; it will not display the article from this snapshot alone.
 
-`assets/fonts/source-pins.csv` records the exact copied bytes, SHA-256 checksums,
-portfolio-relative source paths and upstream locators. Fonts are self-hosted,
-with notices beside them. The draft packages no raw match/point data, captured
-HTML, film, browser cache or private filesystem paths.
+## What's included
 
-The page presents aggregate statistics, the bounded local audit explanation and
-brief attributed article paraphrases with public source links. The authorized
-local-only audit excerpt summarizes seven paired counts from the accepted C4
-Review, with attribution. It adds no raw export or download and grants no
-public-release or broader match-data permission. Neither source is selected as
-correct; annual rates remain unchanged. The page neither exposes nor promises
-access to the private research repository.
+The local article contains:
 
-Essential caveats and nonrandom selection stay visible, with detail in native
-methods disclosures. One definition list presents the exact counts with both
-periods fully labelled and stacked on mobile. A fragment link opens the counts
-introduction, with a direct return to the five rates. Labelled, focusable regions
-contain enlarged-text overflow in the main two-dimensional tables. Reading works
-without JavaScript. Local draft/noindex metadata does not authorize publication.
+- Five serve/return comparisons, with both periods labelled and exact counts
+  available alongside the rates.
+- A summary of seven paired count discrepancies from two source-conflicted matches.
+- Brief attributed paraphrases of reported changes, with public source links.
+- Visible sample-selection and source limitations, with further methods detail
+  in expandable sections.
 
-The implementation handoff and private ignored review directory record the current
-preview session, immutable review version and material QA evidence. Root owns the
-five blind browser judges and formal Review. Final accepted website evidence will
-be retained in one later vault closeout rather than on each edit.
+The local font record, `assets/fonts/source-pins.csv`, lists source locations,
+exact copied bytes and SHA-256 checksums. Raw match/point data, captured pages,
+film and browser caches are not part of the article package.
 
-## Usage
+## Getting started
 
-### Local preview
-
-The implementation agent starts and checks the preview for manual review. Run the
-following command from the Challenger repository to serve this directory only,
-bound to localhost:
+If you have the full local website files, run this from the Challenger repository:
 
 ```sh
 python3 -m http.server 8318 --bind 127.0.0.1 --directory website
 ```
 
-Open http://127.0.0.1:8318/ . Never serve the repository root, raw data, private
-ledgers or vault. Stop only this server session when the preview is no longer
-needed. No watcher or deployment is configured.
+Open `http://127.0.0.1:8318/`. This serves only the website directory on your own
+computer. Keep the research data outside that directory and stop the server with
+Ctrl+C when finished. There is no watcher or deployment setup.
 
-## License
+The article supports reading without JavaScript. Counts stack on mobile, links
+connect the rates to their exact counts and back, and labelled scrollable tables
+contain overflow at enlarged text sizes.
 
-The repository MIT license covers original code. Fonts retain their separate OFL
-notices, and third-party research data retain their own conditions.
+## Methods and limitations
+
+The article uses the existing case report and aggregate evidence. It does not
+recalculate the research or resolve the underlying source conflicts.
+
+The seven-count audit summary is a selected explanation for local use. It does
+not identify either source as correct, change the annual rates, or provide a raw
+data download. The sample is nonrandom, uncertainty remains unestablished, and
+point/pressure comparisons and film coding remain incomplete. The draft still
+needs browser and content review.
+
+## Data and license
+
+Original code uses the repository's [MIT license](../LICENSE). Fonts retain their
+separate SIL Open Font License notices. Research data and quoted or paraphrased
+third-party material retain their own conditions and attribution requirements.
+
+The local audit excerpt does not grant permission to release the underlying
+match data or publish the article. Local-preview and noindex settings are not a
+substitute for permission to distribute third-party material.
