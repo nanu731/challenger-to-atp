@@ -10,9 +10,9 @@ with no JavaScript, package installation or build step.
 Read the [project overview](../README.md) for the research question and current
 limits. The article is a local draft, not a published portfolio page.
 
-**Only this README is included in the website directory on GitHub.** The article,
-styles and fonts remain in the local research workspace. The preview command below
-requires those files; it will not display the article from this snapshot alone.
+**This private snapshot includes the article, styles and fonts.** You can run the
+preview below from a fresh clone. The article remains a draft; this code release
+does not deploy it or clear the separate content and redistribution checks.
 
 ## What's included
 
@@ -31,7 +31,7 @@ film and browser caches are not part of the article package.
 
 ## Getting started
 
-If you have the full local website files, run this from the Challenger repository:
+Run this from the Challenger repository:
 
 ```sh
 python3 -m http.server 8318 --bind 127.0.0.1 --directory website
@@ -53,8 +53,8 @@ recalculate the research or resolve the underlying source conflicts.
 The seven-count audit summary is a selected explanation for local use. It does
 not identify either source as correct, change the annual rates, or provide a raw
 data download. The sample is nonrandom, uncertainty remains unestablished, and
-point/pressure comparisons and film coding remain incomplete. The draft still
-needs browser and content review.
+point/pressure comparisons and film coding remain incomplete. The separate
+fresh-reader target and manual presentation review remain open.
 
 ## Data and license
 

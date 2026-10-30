@@ -1,0 +1,4 @@
+file,bytes,sha256,source
+OFL-Fraunces.txt,4391,bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b,portfolio:src/assets/fonts/OFL.txt
+OFL-Source-Serif.txt,4491,c21d7293d87b6d7ab1d0229a2f55b77f33a7613a6a4e66f6693d68d7d8d09464,https://raw.githubusercontent.com/adobe-fonts/source-serif/release/LICENSE.md
+OFL-IBM-Plex.txt,4456,7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da,https://raw.githubusercontent.com/IBM/plex/master/LICENSE.txt

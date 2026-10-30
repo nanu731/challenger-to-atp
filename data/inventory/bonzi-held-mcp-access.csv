@@ -1,0 +1,4 @@
+"match_id","shard","rows","first_Pt","last_Pt","duplicate_Pt","contiguous_Pt","missing_required","invalid_server","invalid_winner","second_field_present","score_conflict_rows","replay_complete","terminal_sets","first_state","last_state"
+"20221025-M-Brest_CH-R32-Benjamin_Bonzi-Gabriel_Decamps","mcp-stage1-charting-m-points-2020s.csv",156,"1","156",0,TRUE,0,0,0,54,0,TRUE,"2-0","0/0/0/0/0-0/1","1/0/6/5/15-40/2/1"
+"20211208-M-French_Club-RR-Benjamin_Bonzi-Lucas_Pouille","mcp-stage1-charting-m-points-2020s.csv",136,"1","136",0,TRUE,0,0,0,66,0,TRUE,"2-1","0/0/0/0/0-0/1","1/1/0/0/4-9/2/1"
+"20210801-M-Segovia_CH-F-Benjamin_Bonzi-Tim_Van_Rijthoven","mcp-stage1-charting-m-points-2020s.csv",222,"1","222",0,TRUE,0,0,0,98,0,TRUE,"2-1","0/0/0/0/0-0/1","1/1/5/4/30-40/2/1"

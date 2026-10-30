@@ -48,3 +48,19 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
+
+# Research documentation is source material, not a pkgdown build.
+!docs/
+!docs/**
+
+# Local source data, derived match/point data and video observations.
+/data/raw/
+/data/derived/
+/data/local/
+/output/
+/film/
+*.mp4
+*.mov
+*.mkv
+*.webm
+.DS_Store

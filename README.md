@@ -14,36 +14,37 @@ established why the transition happened or a way to predict who will make it nex
 
 Read the case summary below for the current evidence. The
 [website README](website/README.md) describes the accompanying article and how to
-preview it when the full local website files are available.
+preview it on your own computer.
 
-**This GitHub snapshot contains documentation only.** The analysis scripts,
-research reports, datasets and article files have not been uploaded. A fresh clone
-cannot reproduce the study or run the article preview.
+**This private snapshot includes the R code, research reports and draft article.**
+Raw sources and match/point-level outputs remain excluded. A fresh clone can run
+the article preview; reproducing the analyses requires the recorded source inputs.
 
 ## What's included
 
-- This overview of the research question, first case and limitations.
-- [Website preview notes](website/README.md).
+- R scripts for acquisition, schedule audits, the case comparison and checks.
+- Research specifications, source records and qualified aggregate findings.
+- The draft article, styles, fonts and [preview notes](website/README.md).
 - The project's [MIT license](LICENSE) for original code.
 
-The local research workspace uses R, tidyverse and ggplot2. It keeps source files
+The research workspace uses R, tidyverse and ggplot2. It keeps raw source files
 and match/point-level outputs outside Git. That workspace is separate from the
 original tennis analytics project, whose source files and historical releases
 remain unchanged.
 
 ## Getting started
 
-There is no installation step for the documentation in this snapshot. To keep a
-local copy:
+The article needs no package installation or build step. To keep a local copy:
 
 ```sh
-git clone https://github.com/nanu731/challenger-to-atp.git
+git clone --branch codex/ponytail-reviewed-release-20261030 https://github.com/nanu731/challenger-to-atp.git
 cd challenger-to-atp
 ```
 
-The repository is private, so cloning requires access. Data acquisition and
-analysis setup instructions depend on files that are not part of this snapshot.
-The website notes distinguish those missing files from the materials available here.
+The repository is private, so cloning requires access. Run R scripts from the
+repository root. The source manifests and research specifications identify the
+pinned inputs; raw data and private intermediate tables are not included.
+The website notes explain how to preview the included article.
 
 ## Methods and limitations
 
