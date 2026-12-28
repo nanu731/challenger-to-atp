@@ -163,3 +163,124 @@ replay_pinned_charts <- function() {
   cfg <- read_source_csv("data/manifests/c4-fixed-chart-inputs.csv")
   do.call(rbind, lapply(seq_len(nrow(cfg)), function(i) replay_chart(cfg[i, ], raw, totals)))
 }
+
+groups <- function(d) with(d, list(
+  ALL = rep(TRUE,nrow(d)), BP_1 = bp==1, BP_2 = bp==2, SP_1 = sp==1, SP_2 = sp==2,
+  MP_1 = mp==1, MP_2 = mp==2, BP_SP = bp>0 & sp>0, BP_MP = bp>0 & mp>0,
+  SP_MP = sp>0 & mp>0, BP_SP_MP = bp>0 & sp>0 & mp>0, UNION = union,
+  OTHER = !union, TB = tiebreak, TB_UNION = tiebreak & union))
+
+directions <- c("WIDE","BODY","T","UNKNOWN")
+rate <- function(w,n) ifelse(n>0,w/n,NA_real_)
+
+describe_points <- function(d, server) {
+  chart <- unique(d$chart)
+  x <- d[d$server == server, ]
+  stopifnot(length(chart)==1, !anyNA(x[c("winner","first_in","direction","bp","sp","mp")]),
+            all(x$direction %in% directions))
+  g <- groups(x)
+  count <- function(test) vapply(g, function(mask) sum(mask & test), integer(1))
+  n <- count(TRUE)
+  won <- count(x$winner == 1)
+  out <- data.frame(chart, server, group=names(g), n, won, rate=rate(won,n),row.names=NULL)
+  if (server==1) {
+    out$first_in <- count(x$first_in)
+    out$first_rate <- rate(out$first_in,n)
+    out$first_won <- count(x$first_in & x$winner==1)
+    out$second_won <- won - out$first_won
+    for (label in directions) {
+      mask <- x$direction == label
+      k <- count(mask)
+      out[[label]] <- k
+      out[[paste0(label,"_share")]] <- rate(k,n)
+      out[[paste0(label,"_in")]] <- count(mask & x$first_in)
+      out[[paste0(label,"_won")]] <- count(mask & x$winner==1)
+    }
+    stopifnot(all(rowSums(out[directions])==n))
+  }
+  out
+}
+
+# Test each ordinary game in isolation. An unchanged winner and game boundary
+# restore both the score and server for every subsequent game.
+reduced_game <- function(game, remove) {
+  x <- game[!game$ordinal %in% remove, ]
+  state <- score_state(game$sets[1],game$games[1],game$points[1],1)
+  for (i in seq_len(nrow(x))) {
+    o <- opportunities(state)
+    b <- o$branches[[x$winner[i]]]
+    if (b$game != (i == nrow(x))) return(NULL)
+    x[i, c("bp","sp","mp")] <- as.list(o$flags[1:3])
+    x$union[i] <- o$flags["union"] == 1
+    state <- b$state
+  }
+  if (!nrow(x) || tail(x$winner,1)!=tail(game$winner,1) ||
+      sum(x$bp>0)!=sum(game$bp>0) ||
+      sum(x$bp>0 & x$winner==1)!=sum(game$bp>0 & game$winner==1)) return(NULL)
+  x
+}
+
+segovia_cases <- function(d) {
+  s <- d[d$server==1 & !d$tiebreak, ]
+  cases <- list()
+  for (game in split(s,s$game)) {
+    losses <- with(game,ordinal[first_in & winner==2])
+    wins <- with(game,ordinal[!first_in & winner==1 & !ace])
+    for (loss in losses) for (win in wins) {
+      pair <- sort(c(loss,win))
+      alt <- reduced_game(game,pair)
+      if (is.null(alt)) next
+      original <- game[game$ordinal %in% alt$ordinal, ]
+      changed <- alt$ordinal[alt$bp!=original$bp | alt$mp!=original$mp | alt$sp!=original$sp]
+      loop <- diff(pair)==1 && pair[2]<max(game$ordinal) && d$points[pair[1]]==d$points[pair[2]+1]
+      stats <- describe_points(rbind(d[d$game!=game$game[1], ],alt),1)
+      cases[[length(cases)+1]] <- data.frame(loss, win, loop,
+        flag_changes=paste(changed,collapse=","), stats)
+    }
+  }
+  do.call(rbind,cases)
+}
+
+marseille_cases <- function(d) {
+  # Moving a first-in to a second delivery leaves every score and winner fixed.
+  # Each possible Rublev change has identical Bonzi return results.
+  targets <- with(d,ordinal[first_in & winner==1])
+  bonzi <- targets[d$server[targets]==1]
+  rublev <- targets[d$server[targets]==2]
+  pairs <- expand.grid(bonzi=bonzi,rublev=rublev)
+  cases <- list()
+  for (i in bonzi) {
+    alt <- d
+    alt$first_in[i] <- FALSE
+    for (label in directions) {
+      alt$direction[i] <- label
+      cases[[length(cases)+1]] <- data.frame(bonzi=i, attempted=label, describe_points(alt,1))
+    }
+  }
+  list(pairs=pairs, cases=do.call(rbind,cases))
+}
+
+chart_results <- function(d) {
+  seg <- d[d$chart=="SEGOVIA", ]
+  mar <- d[d$chart=="MARSEILLE", ]
+  both <- function(server) rbind(describe_points(seg,server),describe_points(mar,server))
+  scenarios <- marseille_cases(mar)
+  list(service=both(1),returns=both(2),segovia=segovia_cases(seg),
+       marseille=scenarios$cases,pairs=scenarios$pairs)
+}
+
+if (sys.nframe()==0L) {
+  args <- commandArgs(trailingOnly=TRUE)
+  if (length(args)!=1L) stop("Supply the unchanged original tennis source root")
+  audit_point_source_admission(args[1])
+  points <- replay_pinned_charts()
+  results <- chart_results(points)
+  for (item in names(results))
+    write.csv(results[[item]],paste0("data/local/bonzi-chart-",item,".csv"),row.names=FALSE)
+  write.csv(points,"data/local/bonzi-chart-points.csv",row.names=FALSE)
+  cat("Chart-only supplement. C4 remains blocked.\n")
+  print(subset(results$service,group %in% c("ALL","UNION","OTHER"),
+               select=c(chart,group,n,won,first_in,WIDE,BODY,T,UNKNOWN)),row.names=FALSE)
+  print(subset(results$returns,group %in% c("ALL","UNION","OTHER")),row.names=FALSE)
+  cat(sum(results$segovia$group=="ALL"),"Segovia pairs and",nrow(results$pairs),"Marseille pairs\n")
+}
