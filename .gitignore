@@ -54,7 +54,7 @@ rsconnect/
 !docs/**
 
 # Local source data, derived match/point data and video observations.
-/data/raw/
+/data/raw
 /data/derived/
 /data/local/
 /output/
