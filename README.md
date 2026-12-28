@@ -49,9 +49,12 @@ for test in R/check_*.R; do Rscript "$test" || exit 1; done
 
 For a full replay, use a disposable checkout with the licensed inputs at the
 paths in the manifests. Set TENNIS_ROOT to the original tennis source tree
-containing the five annual ATP files and held charting files. This checkout
-also needs the five Challenger files and the frozen evaluation files under
-data/raw. The scripts write aggregates and ignored local ledgers.
+containing the 2021 and 2023–2025 ATP files and held charting files listed in
+[the original inventory](data/inventory/source-files.csv). In this checkout,
+place the 2022 ATP file and all five Challenger files at the local paths in
+[the acquired manifest](data/manifests/acquired-source-files.csv). Restore the
+[frozen evaluation files](data/manifests/bonzi-source-evaluation.csv) under
+data/raw as well. The scripts write aggregates and ignored local ledgers.
 
 ```sh
 Rscript R/freeze_pilot_schedule.R "$TENNIS_ROOT"
