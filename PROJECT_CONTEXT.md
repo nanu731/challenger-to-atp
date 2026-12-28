@@ -1,5 +1,7 @@
 # Challenger to ATP project context
 
+**28 December 2026 · Separate chart-only analysis.** The owner authorized describing the two fixed charts with conditional sensitivity checks. See [scope and replay](docs/bonzi-chart-only.md). No C4 admission, source correction, film inference or change to the published case.
+
 Established 21 October 2026 from the user's planning discussion and explicit project authorization.
 
 Code-quality maintenance, 30 October 2026: the user requested Ponytail audits and

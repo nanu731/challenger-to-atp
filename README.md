@@ -8,7 +8,7 @@ in his game from the change in opposition.
 
 [Read the article](https://www.nslanalytics.com/projects/tennis-challenger-to-atp/) ·
 [Case report](docs/bonzi-pilot-report.md) · [Exact counts](docs/c3-overall-pilot-results.md) ·
-[Source discrepancies](docs/c4-admission-results.md)
+[Source discrepancies](docs/c4-admission-results.md) · [Separate chart-only supplement](docs/bonzi-chart-only.md)
 
 ## Reading the results
 
