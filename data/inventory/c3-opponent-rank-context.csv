@@ -1,0 +1,3 @@
+"period","retained_matches","available","missing","invalid","minimum_rank","median_rank","maximum_rank","interpretation"
+"BASELINE_CHALLENGER",48,48,0,0,77,222.5,1185,"SOURCE_EVENT_LABEL_RANK_CONTEXT_NOT_ELIGIBILITY_GATE"
+"DESTINATION_ATP",21,21,0,0,7,52,665,"SOURCE_EVENT_LABEL_RANK_CONTEXT_NOT_ELIGIBILITY_GATE"

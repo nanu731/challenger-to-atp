@@ -1,0 +1,4 @@
+"file","rows","distinct_match_ids","duplicate_point_keys_after_first","note"
+"mcp-stage1-charting-m-points-to-2009.csv",379569,1963,1532,"Inventory only; no point interpretation or eligibility"
+"mcp-stage1-charting-m-points-2010s.csv",357229,2232,299,"Inventory only; no point interpretation or eligibility"
+"mcp-stage1-charting-m-points-2020s.csv",547478,3337,280,"Inventory only; no point interpretation or eligibility"

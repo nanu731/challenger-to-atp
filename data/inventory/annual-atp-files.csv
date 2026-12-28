@@ -1,0 +1,5 @@
+"file","rows","fields","source_level_C_rows","all_18_counts_present","retirement_score_cues","walkover_score_cues","note"
+"atp_matches_2023.csv",2986,49,0,2815,78,20,"Raw source inventory; presence and score cues do not establish admission or completion"
+"atp_matches_2021.csv",2733,49,0,2636,63,20,"Raw source inventory; presence and score cues do not establish admission or completion"
+"atp_matches_2024.csv",3076,49,0,3015,83,20,"Raw source inventory; presence and score cues do not establish admission or completion"
+"atp_matches_2025.csv",2944,49,0,2685,110,22,"Raw source inventory; presence and score cues do not establish admission or completion"

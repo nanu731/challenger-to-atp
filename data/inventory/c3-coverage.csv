@@ -1,0 +1,3 @@
+"period","source_season","competition","frozen_surface","considered_records_all_surfaces","frozen_surface_records","surface_source_normal","surface_count_qa_valid","retained_matches","excluded_surface_records","considered_surface_events","retained_events"
+"BASELINE_CHALLENGER",2021,"CHALLENGER_MAIN","Hard",63,50,48,50,48,2,14,14
+"DESTINATION_ATP",2022,"ATP_MAIN","Hard",36,22,21,22,21,1,13,13
